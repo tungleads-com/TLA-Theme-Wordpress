@@ -530,10 +530,13 @@ function tlcz_credit_line(): string {
 function tlcz_sanitize( $input ): array {
 	$input = is_array( $input ) ? $input : array();
 	$types = array_keys( tlcz_types() );
-	$out   = array(
+	// Thiếu `unfiltered_html` (VD quản trị viên multisite) ⇒ không cho đổi CSS/JS tuỳ chỉnh, giữ giá trị đang lưu.
+	$can_raw = current_user_can( 'unfiltered_html' );
+	$cur     = tlcz_settings();
+	$out     = array(
 		'enabled'    => empty( $input['enabled'] ) ? 0 : 1,
-		'custom_css' => tlcz_sanitize_code( isset( $input['custom_css'] ) ? (string) $input['custom_css'] : '', 'style' ),
-		'custom_js'  => tlcz_sanitize_code( isset( $input['custom_js'] ) ? (string) $input['custom_js'] : '', 'script' ),
+		'custom_css' => $can_raw ? tlcz_sanitize_code( isset( $input['custom_css'] ) ? (string) $input['custom_css'] : '', 'style' ) : $cur['custom_css'],
+		'custom_js'  => $can_raw ? tlcz_sanitize_code( isset( $input['custom_js'] ) ? (string) $input['custom_js'] : '', 'script' ) : $cur['custom_js'],
 		'buttons'    => array(),
 	);
 
@@ -584,7 +587,11 @@ function tlcz_sanitize( $input ): array {
  */
 function tlcz_sanitize_code( string $code, string $tag ): string {
 	$code = wp_unslash( $code );
-	$code = str_ireplace( array( '</' . $tag, '<!--' ), array( '', '' ), $code );
+	// Lặp tới khi hết: lọc 1 lượt bị vượt qua bằng `</scr</scriptipt` (sau khi bỏ lớp trong thì ghép lại thành `</script`).
+	do {
+		$before = $code;
+		$code   = str_ireplace( array( '</' . $tag, '<!--' ), '', $code );
+	} while ( $code !== $before );
 
 	return trim( $code );
 }
