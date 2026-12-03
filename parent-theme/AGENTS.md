@@ -10,7 +10,7 @@
 - **`.ai/WORKLOG.md`: §1 GHI ĐÈ mỗi phiên · §2 CHỈ GHI THÊM.** Trạng thái lấy từ §1, không lấy từ ghi chú phiên cũ.
 - **P-index (`Pn.m`)**: nghĩa + nhóm + số đã đặt ở `CLAUDE.md` §“P-index”; chi tiết file/test ở `.ai/FEATURE_MAP.md`.
 - **Môi trường:** WordPress ≥ 6.5 · PHP ≥ 8.2 · text domain `tungleads-theme` · namespace `TL\Theme\` → `src/` (PSR-4) ·
-  site mode `hybrid`. Local: `docker-compose.yml` ở gốc repo `TLA Theme`, WP core ở `../../../wordpress/`.
+  site mode `hybrid`. Local: `docker-compose.yml` ở repo Ops `TLA Theme`.
 - **Không tự deploy / push production.** `vendor/` + `assets/dist/` đã commit sẵn ⇒ deploy **không cần** Composer/Node.
 - **Hạn mức tài liệu (chống phình token) — kiểm `wc -c` trước khi commit:** `CLAUDE.md` ≤ 12 KB · `AGENTS.md` ≤ 4 KB ·
   1 dòng §2 ≤ 300 ký tự (≈350 byte) · §1 ≤ 10 dòng. **CẤM chép lại nội dung giữa các file — chỉ được TRỎ** (luật → CLAUDE.md ·

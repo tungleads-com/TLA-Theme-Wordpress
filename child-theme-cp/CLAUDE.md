@@ -7,7 +7,7 @@
 > 2. **`.ai/WORKLOG.md`** — **§1** (việc đang làm / việc tiếp theo) + **10 dòng cuối §2**.
 > 3. **`.ai/FEATURE_MAP.md`** — **chi tiết từng CP**: quyết định đã chốt sau khi đo · số đo thật · bẫy đã dính · file thật. ⚠️ File lớn: **chỉ đọc bằng `grep -n "^### CPx.y"` + `sed -n "X,Yp"`**, KHÔNG mở cả file.
 
-- **Ranh giới:** child chỉ trình bày (skin CSS + template override + hook). Business logic → plugin **`pl-tien-ich-tungleads`**; widget nút liên hệ → plugin **`button-call-zalo-tungleads`**. Deploy bằng `deploy-caophat.sh` (gốc repo) — **chỉ chạy `--go` khi Tùng yêu cầu rõ ràng**.
+- **Ranh giới:** child chỉ trình bày (skin CSS + template override + hook). Business logic → plugin **`pl-tien-ich-tungleads`**; widget nút liên hệ → plugin **`button-call-zalo-tungleads`**. Deploy bằng `deploy-caophat.sh` (repo Ops `TLA-Theme-Ops-Caophat`) — **chỉ chạy `--go` khi Tùng yêu cầu rõ ràng**.
 - **Số CP** đánh theo `CP<nhóm>.<số>`, tách khỏi P-index (P1–P7) của parent để `grep` không lẫn. 3 lớp đồng bộ: chỉ mục dưới đây → tag `// CPx.y` trong code → `.ai/FEATURE_MAP.md`.
 
 ## Nhóm
@@ -21,6 +21,9 @@
 | **CP5** | Tin tức/Blog — lưu trữ tin (chuyên mục + thẻ), chi tiết bài viết, sidebar |
 | **CP6** | Trang nội dung tĩnh — `page.php` + sub-nav cho trang phân cấp |
 | **CP7** | Trang hệ thống — 404, kết quả tìm kiếm, vệ sinh shortcode Flatsome cũ |
+| **CP8** | Mục lục nội dung (code ở `plugin-tien-ich/`) |
+
+> `CP3.10`, `CP3.11`, `CP8` nằm ở plugin `pl-tien-ich-tungleads`, không ở child theme.
 
 ## Chỉ mục CP (chức năng → tra chi tiết ở `.ai/FEATURE_MAP.md`)
 
@@ -74,7 +77,7 @@
 
 ## Khi cần thêm
 
-- **Script đo** (Playwright/wp-cli) + ý nghĩa từng script: `docs/measure/README.md` (gốc repo).
+- **Script đo** (Playwright/wp-cli) + ý nghĩa từng script: `docs/measure/README.md` (repo Ops).
 - **Quy trình kiểm chứng UI** (đo bằng trình duyệt, `elementFromPoint`, 6 khổ 1440→390): skill `.github/skills/cp-ui-verify/SKILL.md`.
 - **Nhật ký theo phiên** (đã làm gì, số đo nào): `.ai/WORKLOG.md` §2.
 - **Plugin**: `README.md` trong từng thư mục plugin (chi tiết tracking/maintenance/TOC/login-path/2FA/spec/đặt hàng nhanh…).

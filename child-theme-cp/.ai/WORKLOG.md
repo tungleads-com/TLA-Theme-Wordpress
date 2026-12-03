@@ -1,12 +1,12 @@
 # WORKLOG — bàn giao công việc giữa các model
 
-**Repo:** `tungleads-theme-cp` (child theme caophat.vn) · nhánh `main` · **không có remote** (Tùng chốt 2026-09-14: dự án không dùng remote — đừng đề xuất push)
-**Parent:** `tungleads-theme` (pin version bằng git tag, xem dòng `Base:` trong `README.md`)
+**Phần:** `child-theme-cp/` trong monorepo `TLA-Theme-Wordpress` (có remote GitHub; push khi Tùng yêu cầu)
+**Parent:** `parent-theme/` (version ở `style.css`)
 
 > Chỉ dùng **2 model: `claude` (Claude Code) và `deepseek` (DeepSeek)** — **chạy tuần tự, không đồng thời**.
 > **Không cần script, không cần cài gì** — chỉ đọc và sửa markdown.
-> Luật chi tiết + bảng số CP ở **`CLAUDE.md`** (nguồn duy nhất); `AGENTS.md` chỉ là bản tóm tắt bắt buộc (cấu trúc Tùng chốt 2026-09-15).
-> P-index của repo này dùng tiền tố **`CP`** (`CP1`–`CP5`) — bảng nghĩa ở `CLAUDE.md`.
+> Luật làm việc ở **`AGENTS.md`** · chỉ mục số CP ở **`CLAUDE.md`**.
+> P-index của phần này dùng tiền tố **`CP`** (`CP1`–`CP8`).
 >
 > 1. **Đầu phiên:** đọc `§1 ĐANG LÀM` + 10 dòng cuối của `§2`.
 > 2. **Bắt đầu việc:** cập nhật `§1` (model, việc, file sẽ chạm, trạng thái).
@@ -18,11 +18,9 @@
 
 ## §1 ĐANG LÀM (bàn giao — ghi đè mỗi phiên, chỉ giữ 1 khối)
 
-- **Model:** `claude` (Claude Code).
-- **CP3.2 — XONG (local, CHƯA deploy), 2026-10-10:** trang chi tiết SP: (a) nút **Gọi ngay + Chat Zalo** chuyển hook `woocommerce_after_add_to_cart_button` → `woocommerce_single_product_summary` **prio 31** (nằm NGOÀI `form.cart`) ⇒ hiện cả khi SP không giá (không giá ⇒ không có form giỏ); (b) SP không giá ⇒ **không in `.cp-price-box`** (`cp_single_has_price()`); (c) 4 nút cách đều **12px**, cách khối sau 20px — gỡ margin-bottom 32px của WC (`.woocommerce div.product form.cart`) + clearfix `::before/::after` (thành ô lưới thừa 12px).
-- **Đo local (SP 167, tạm xoá giá rồi KHÔI PHỤC 3.650.000):** không giá ⇒ 0 `.cp-price-box`, 0 form, 1 `.cp-contact-row`; có giá ⇒ khe 12/12px, tới `.product_meta` 20px, 364px & 1440px tràn ngang 0. Cùng thay đổi ĐÃ CÓ SẴN ở `thacotaihanoi.vn` (tthn) nên không sửa repo đó.
-- **Tiếp theo:** deploy khi Tùng yêu cầu + LiteSpeed Purge All; duyệt `--exclude='screenshot.*'` cho `deploy-caophat.sh`.
-- **Cập nhật lúc:** 2026-10-10
+- **Model:** `claude`.
+- **XONG 2026-12-03:** dọn CSS/PHP không dùng + đồng bộ tài liệu với code (monorepo). **CHƯA deploy** (kèm CP3.2 ngày 10/10 theo ghi nhận trước — kiểm bằng dry-run).
+- **Tiếp theo:** deploy khi Tùng yêu cầu + LiteSpeed Purge All; CI của parent không chạy trong monorepo (chờ Tùng quyết có chuyển lên gốc repo không).
 
 ## §2 NHẬT KÝ (chỉ ghi thêm, mới nhất ở dưới)
 
@@ -31,7 +29,6 @@
 
 > 📦 **Rotate 2026-09-18:** 144 dòng cũ (trước 2026-09-13 19:45) đã chuyển **nguyên văn** sang `.ai/WORKLOG-archive-2026-Q3.md`. §2 chỉ giữ **≤20 dòng gần nhất** (luật ở `AGENTS.md`). Tra việc cũ: `grep -n "<khoá>" .ai/WORKLOG-archive-2026-Q3.md` **Rút gọn 2026-09-18:** 20 dòng đang giữ đã viết lại ≤ 300 ký tự/dòng; bản ĐẦY ĐỦ ở `.ai/FEATURE_MAP.md` §“§2 GỐC”.
 
-| 2026-09-17 15:38 (giờ thật) | cline | **PLUGIN v1.0.0 — ĐỔI TÊN “SẠCH HẲN” ĐỂ DÙNG CHUNG** (Tùng: *“Muốn đổi luôn cho ‘sạch’ hẳn không? -> đổi luôn cho mình -> test lại kỹ đảm bảo không lỗ… *(xem FEATURE_MAP §2 GỐC)* | plugin: **đổi tên thư mục + `pl-tien-ich-tungleads.php` | ✅ |
 | 2026-09-17 15:58 (giờ thật) | cline | **CP3.9 — SỬA “CÓ SP HIỆN, CÓ SP KHÔNG HIỆN TAB ĐÁNH GIÁ”** (Tùng: *“kiểm tra phần đánh giá sản phẩm làm sao để hiện đánh giá lên các sản phẩm → hiện… *(xem FEATURE_MAP §2 GỐC)* | `CLAUDE.md` (CP3.9), `.ai/FEATURE_MAP.md` (CP3.9), `.ai | ✅ |
 | 2026-09-17 16:13 (giờ thật) | cline | **BÀN GIAO DEPLOY CHO PHIÊN SAU (Claude) + 2 bug bắt được khi test** (Tùng: *“Claude hiện không biết các thay đổi mới nhất của bạn để push lên product… *(xem FEATURE_MAP §2 GỐC)* | `deploy-caophat.sh`, `docs/prod-import-plugin-options.p | ✅ |
 | 2026-09-17 21:59 (giờ thật) | cline | **PLUGIN v1.1.0 — TÍNH NĂNG 1/2: ĐỔI ĐƯỜNG DẪN ĐĂNG NHẬP (ẩn wp-admin)** (Tùng: *“Tiếp tục thêm cho tôi chức năng thay đổi đường dẫn mặc định của admi… *(xem FEATURE_MAP §2 GỐC)* | plugin: `includes/login-path.php` (**mới**), `pl-tien-i | ✅ |
@@ -84,3 +81,4 @@
 | 2026-09-24 (giờ thật #3) | cline | **Đổi CHỮ link ghi công: tungleads.com → Tùng Lê Ads** (href giữ nguyên) + **deploy prod + purge LiteSpeed**; prod khớp md5; đo local+prod: "Thiết kế bởi: Tùng Lê Ads", rect 94,84→76,53px, không gạch chân, tràn ngang 0, commit `6cc6cea`. | `footer.php` | ✅ |
 | 2026-10-10 | claude | **CP3.3 — chặn SĐT sai đầu số di động VN** (popup + checkout, server + JS) → commit `db7227f` + `deploy-caophat.sh --go` (3 file; prod khớp grep). ⚠️ rsync `--delete` xoá screenshot.* trên prod (xem §1). | `plugin-tien-ich/pl-tien-ich-tungleads.php`, `assets/quick-order.js`, `inc/woocommerce.php` | ✅ |
 | 2026-10-10 #2 | claude | **CP3.2 — nút Gọi/Zalo hiện độc lập giá + ẩn `.cp-price-box` khi SP không giá + 4 nút cách đều 12px** (đo local 364/1440, giá SP 167 đã khôi phục). | `inc/woocommerce.php`, `assets/caophat.css` | ✅ (chưa deploy) |
+| 2026-12-03 | claude | Dọn code thừa (CSS mockup `.cp-contact/.cp-single/.cp-buy/.cp-tab-panel`, `cp_header_item_on()`) + sửa tài liệu lệch thực tế. Local 26 trang × 390/768/1440: sạch. | `caophat.css`, `functions.php`, docs | ✅ (chưa deploy) |

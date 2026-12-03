@@ -9,7 +9,7 @@ Child theme không tự hoạt động nếu thiếu parent theme.
 TLA-Theme-Wordpress/
 ├── parent-theme/        # Parent theme tuỳ biến (tungleads-theme) — nền tảng dùng chung nhiều site
 ├── child-theme-cp/       # Child theme riêng cho caophat.vn (tungleads-theme-cp) — style/tính năng riêng site
-├── plugin-tien-ich/       # Plugin tiện ích riêng site (pl-tien-ich-tungleads) — 2FA, term editor, v.v.
+├── plugin-tien-ich/       # Plugin tiện ích (pl-tien-ich-tungleads) — tracking, bảo trì, mục lục, 2FA, đặt hàng nhanh
 └── plugin-zalo/           # Plugin widget nút liên hệ nổi (button-call-zalo-tungleads)
 ```
 
@@ -73,8 +73,8 @@ Muốn giữ nguyên lịch sử commit của riêng 1 thư mục con (VD tách 
 Mỗi thư mục con là 1 dự án con độc lập, có tài liệu riêng:
 
 - `child-theme-cp/CLAUDE.md`, `child-theme-cp/AGENTS.md`, `child-theme-cp/.ai/` — quy ước code, P-index (CPx.y), nhật ký làm việc của child theme.
-- `parent-theme/` — xem README/CLAUDE.md riêng trong thư mục (nếu có).
-- `plugin-tien-ich/` — xem README riêng trong thư mục.
+- `parent-theme/` — `README.md`, `CLAUDE.md` (P-index), `.ai/`.
+- `plugin-tien-ich/`, `plugin-zalo/` — `README.md` trong từng thư mục.
 
 ## Lịch sử gộp repo
 

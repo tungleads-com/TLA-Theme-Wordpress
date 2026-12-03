@@ -1,7 +1,7 @@
 # AGENTS.md — Hướng dẫn bắt buộc cho mọi AI agent làm việc trên repo này
 
 **Repo:** child theme `tungleads-theme-cp` (site **caophat.vn** — cửa gỗ công nghiệp / cửa nhựa / cửa chống cháy). Child theme chỉ **trình bày** (skin CSS + template override + hook); **business logic → plugin `pl-tien-ich-tungleads`**; nền tảng → parent `tungleads-theme`.
-**Deploy:** `deploy-caophat.sh` (parent + child + plugin) — **chỉ chạy khi Tùng yêu cầu rõ ràng**, không tự ý.
+**Deploy:** `deploy-caophat.sh` (repo Ops; ship parent + child + 2 plugin) — **chỉ chạy khi Tùng yêu cầu rõ ràng**, không tự ý.
 
 Repo dùng **2 model chạy TUẦN TỰ: `claude` (Claude Code) và `deepseek` (DeepSeek)** — **không bao giờ chạy song song**. Model sau chỉ bắt đầu khi model trước đã dừng hẳn và để lại nhật ký trong `.ai/WORKLOG.md`. Nhãn commit chỉ được là 1 trong 2 tên này — phiên chạy model khác (vd `cline`) → **hỏi Tùng trước khi commit**.
 
@@ -43,7 +43,7 @@ Repo dùng **2 model chạy TUẦN TỰ: `claude` (Claude Code) và `deepseek` (
 
 | Làn | Khi nào | Đo | Tài liệu | Báo cáo |
 | :--- | :--- | :--- | :--- | :--- |
-| **A — 1 thuộc tính** | ≤3 dòng CSS/JS/HTML, **không** đổi `@media`/DOM/z-index | tái dùng script đo có sẵn (`/tmp/cp-pw/`), **2–3 mức**: 1440 · 390 · breakpoint liên quan | **chỉ 1 dòng §2 ≤ ~300 ký tự**; không đụng `CLAUDE.md` / FEATURE_MAP | **1–2 dòng** |
+| **A — 1 thuộc tính** | ≤3 dòng CSS/JS/HTML, **không** đổi `@media`/DOM/z-index | tái dùng script đo có sẵn (`docs/measure/` ở repo Ops), **2–3 mức**: 1440 · 390 · breakpoint liên quan | **chỉ 1 dòng §2 ≤ ~300 ký tự**; không đụng `CLAUDE.md` / FEATURE_MAP | **1–2 dòng** |
 | **B — 1 khối** | 1 khối CSS hoặc 1 template-part, có responsive/hành vi | 4–6 mức + `elementFromPoint` nếu có phần tử tương tác | 1 dòng §2 + cập nhật mục `### CPx.y` trong `.ai/FEATURE_MAP.md` | 3–5 dòng |
 | **C — tính năng / đổi mô hình** | nhiều file, đổi cấu trúc, thêm UI | đầy đủ + E2E (Customizer/Playwright) | 3 lớp: chỉ mục `CLAUDE.md` (chỉ khi có CP mới) + `.ai/FEATURE_MAP.md` (chi tiết) + §1/§2 | báo cáo có cấu trúc |
 

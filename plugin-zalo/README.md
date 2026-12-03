@@ -96,11 +96,11 @@ document.addEventListener('wd-contact:click', function (e) {
 |---|---|
 | `button-call-zalo-tungleads.php` | Option `tlcz_settings`, in widget, trang Settings, sanitize |
 | `assets/contact-widget.css` | CSS **nguyên bản** thiết kế v1.3 (chỉ thêm ghi chú nguồn ở đầu file) |
-| `assets/contact-widget.js` | Bắn `wd-contact:click` |
+| `assets/contact-widget.js` | Nhấp 2 lần mới mở link; bắn `wd-contact:arm` / `wd-contact:click` |
 | `assets/admin.js` | Thêm/xoá dòng nút · color picker (Iris của WP) cho 2 ô màu · chọn ảnh icon qua thư viện Media · đổi placeholder theo kiểu (chỉ nạp ở trang cài đặt) |
 
 CSS/JS **chỉ nạp khi widget thật sự in** (có ≥ 1 nút đang bật) và version theo `filemtime()` — không cần build step.
 
 ## Deploy
 
-Plugin nằm trong `wordpress/wp-content/plugins/` (đã gitignore ở repo gốc) → **git repo riêng**, ship qua `deploy-caophat.sh` ở gốc. **Chỉ đẩy production khi Tùng yêu cầu rõ ràng.** Requires **PHP 8.2**.
+Plugin nằm trong monorepo `TLA-Theme-Wordpress` (`plugin-zalo/`), ship qua `deploy-caophat.sh` ở repo Ops. **Chỉ đẩy production khi Tùng yêu cầu rõ ràng.** Requires **PHP 8.2**.

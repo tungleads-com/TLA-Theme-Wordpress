@@ -5,7 +5,7 @@ applyTo: "**/*.php"
 
 # PHP — child theme Cao Phát Door
 
-Luật chung ở `AGENTS.md` (bản tóm tắt); bảng số + quy ước chi tiết ở `CLAUDE.md`; danh sách file của từng số nằm ở `.ai/FEATURE_MAP.md`. Đây chỉ là luật ngắn khi sửa `.php`.
+Luật chung ở `AGENTS.md`; bảng số + quy ước chi tiết ở `CLAUDE.md`; danh sách file của từng số nằm ở `.ai/FEATURE_MAP.md`. Đây chỉ là luật ngắn khi sửa `.php`.
 
 ## Ranh giới (không thương lượng)
 

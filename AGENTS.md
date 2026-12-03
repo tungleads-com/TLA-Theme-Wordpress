@@ -7,7 +7,7 @@ Repo này là **1 monorepo gộp 4 phần triển khai** (trước 2026-09-18 l�
 | :--- | :--- | :--- | :--- |
 | `parent-theme/` | Parent theme `tungleads-theme` (nền chung nhiều site) | `wp-content/themes/tungleads-theme/` | `parent-theme/AGENTS.md` + `CLAUDE.md` + `.ai/` |
 | `child-theme-cp/` | Child theme `tungleads-theme-cp` (skin riêng caophat.vn) | `wp-content/themes/tungleads-theme-cp/` | `child-theme-cp/AGENTS.md` + `CLAUDE.md` + `.ai/` |
-| `plugin-tien-ich/` | Plugin `pl-tien-ich-tungleads` (tracking · bảo trì · mục lục · 2FA · editor danh mục · đặt hàng nhanh) | `wp-content/plugins/pl-tien-ich-tungleads/` | `plugin-tien-ich/README.md` |
+| `plugin-tien-ich/` | Plugin `pl-tien-ich-tungleads` (tracking · bảo trì · mục lục · 2FA · đường dẫn đăng nhập · thông số SP · đặt hàng nhanh) | `wp-content/plugins/pl-tien-ich-tungleads/` | `plugin-tien-ich/README.md` |
 | `plugin-zalo/` | Plugin `button-call-zalo-tungleads` (widget nút liên hệ nổi) | `wp-content/plugins/button-call-zalo-tungleads/` | `plugin-zalo/README.md` |
 
 ## TRƯỚC khi code (mỗi phiên)

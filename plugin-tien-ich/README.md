@@ -35,7 +35,7 @@ Trước đây mục này nằm ở **Settings → PL Tiện Ích** (option `tlp
 
 - Nay sửa ở **Customizer của theme đang dùng** (theme_mod `cp_branches`, repeater kéo thả) — dùng **`cp_support_branches()`** trong theme đang dùng.
 - Lý do (Tùng chốt 2026-09-17): đây là **nội dung hiển thị**, không phải business logic — mà hotline CHÍNH `cp_hotline_tel` vốn đã ở Customizer ⇒ **1 chỗ sửa mọi số điện thoại**.
-- Trang Settings của plugin giờ có **3 mục**: Chèn mã tracking · Chế độ bảo trì · Mục lục nội dung (+ dòng link sang Customizer cho phần hotline).
+- Phần hotline ở trang Settings chỉ còn dòng link sang Customizer.
 - **Dữ liệu cũ trên production:** chạy `wp eval-file docs/prod-migrate-branches.php` (dry-run) rồi `… go` để ghi sang theme_mod + xoá option. Theme có **cầu nối** đọc thẳng option cũ nếu theme_mod còn rỗng ⇒ deploy lệch thứ tự không mất số.
 
 ### ID tracking — nhập ở Settings, không sửa file (v0.6.0, Tùng hỏi 2026-09-17)
@@ -105,7 +105,7 @@ Trước đây mục này nằm ở **Settings → PL Tiện Ích** (option `tlp
 - ⚠️ **Màu chọn ở Settings phải truyền vào khối trong nội dung** bằng `style="--tlpi-toc-color:…"` — khối nằm trong `the_content`, KHÔNG nằm trong wrapper `.tlpi-toc` (nơi biến này được gắn) ⇒ thiếu là khối lệch màu so với nút dọc.
 - **Asset đi kèm plugin**: `assets/toc.css` + `assets/toc.js`, chỉ nạp khi trang thuộc post type đã bật **và** còn ít nhất 1 cách hiển thị (tắt cả 2 ⇒ **không nạp gì**). `z-index` nút **45** (dưới header sticky 50, mega panel 60), drawer **90**; khi drawer mở thì `body.tlpi-toc-open` ẩn widget nổi `button-call-zalo-tungleads` (cùng mép phải).
 - **A11y:** nút `aria-expanded` + `aria-controls`, drawer `inert` khi đóng (không tab được vào), mục đang xem `aria-current`, đóng bằng ✕ / `Esc` / bấm ra ngoài, tôn trọng `prefers-reduced-motion`, ẩn khi in.
-- **Kiểm chứng** (`docs/measure/toc-*.mjs` ở repo gốc): khối trong bài **990×226 @top** (nằm trong `.cp-article__content`) / **990×616 @p1** (dưới đoạn mở đầu), thu gọn còn **60px**; bấm mục (cả khối lẫn drawer) → heading dừng **14px** dưới header ở 1440 và 390; 7 biến thể đúng (`float_off` · `inline_off` · `both_off` ⇒ **không nạp CSS/JS** · `collapse` · `p1` · `top` · `depth3`); E2E Settings (đổi mép/màu/tắt đánh số → front-end ăn theo); **tràn ngang 0**; smoke test 24/24.
+- **Kiểm chứng** (`docs/measure/toc-*.mjs` ở repo Ops): khối trong bài **990×226 @top** (nằm trong `.cp-article__content`) / **990×616 @p1** (dưới đoạn mở đầu), thu gọn còn **60px**; bấm mục (cả khối lẫn drawer) → heading dừng **14px** dưới header ở 1440 và 390; 7 biến thể đúng (`float_off` · `inline_off` · `both_off` ⇒ **không nạp CSS/JS** · `collapse` · `p1` · `top` · `depth3`); E2E Settings (đổi mép/màu/tắt đánh số → front-end ăn theo); **tràn ngang 0**; smoke test 24/24.
 
 ### Đường dẫn đăng nhập — ẩn wp-admin / wp-login.php (v1.1.0)
 
@@ -209,7 +209,7 @@ nên chỉ cần cập nhật file là site chạy y như trước, KHÔNG mất
 
 ## Deploy
 
-Plugin có **git repo riêng** (như 2 theme); mỗi dự án đưa lên production bằng script deploy của dự án đó.
+Plugin nằm trong monorepo `TLA-Theme-Wordpress` (`plugin-tien-ich/`); deploy bằng `deploy-caophat.sh` ở repo Ops.
 
 **Chỉ đẩy production khi Tùng yêu cầu rõ ràng.** Không tự ý chạy.
 

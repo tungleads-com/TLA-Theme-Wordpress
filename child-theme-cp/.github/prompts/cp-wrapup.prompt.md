@@ -1,5 +1,5 @@
 ---
-description: "Chốt phiên làm việc cho repo tungleads-theme-cp: cập nhật .ai/WORKLOG.md (§1 + §2), đồng bộ 3 lớp tài liệu (bảng CP trong AGENTS.md/CLAUDE.md · tag trong code · .ai/FEATURE_MAP.md), kiểm cú pháp rồi commit LOCAL kèm nhãn model."
+description: "Chốt phiên làm việc cho repo tungleads-theme-cp: cập nhật .ai/WORKLOG.md (§1 + §2), đồng bộ 3 lớp tài liệu (bảng CP trong CLAUDE.md · tag trong code · .ai/FEATURE_MAP.md), kiểm cú pháp rồi commit LOCAL kèm nhãn model."
 ---
 
 Chốt phiên làm việc cho child theme `tungleads-theme-cp` (caophat.vn).
@@ -31,7 +31,7 @@ Số mới thì định nghĩa ở bảng TRƯỚC, rồi mới gắn tag. Số 
 
 - `feat(CPx.y)[<model>]: …` hoặc `fix(CPx.y)[<model>]: …`.
 - Child theme chỉ chấp nhận nhãn `claude` / `deepseek`. Nếu phiên này do model khác chạy → **hỏi Tùng** trước khi commit.
-- Repo **không có remote** → không push, không đề xuất deploy. Deploy production là việc của Tùng + Claude Code.
+- Không tự push, không tự deploy: chỉ làm khi Tùng yêu cầu.
 
 ## 5. In bảng tóm tắt
 

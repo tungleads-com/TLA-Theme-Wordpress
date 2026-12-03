@@ -49,7 +49,7 @@ Kiểm tra chất lượng: phpcs (WordPress-Extra) + phpstan level 5 + eslint +
 | | | `eslint.config.js` | flat config, `@eslint/js` recommended + prettier, globals browser+node, ignore `assets/dist` |
 | | | `.stylelintrc.json` | `stylelint-config-standard`; cho phép `@layer`, tắt `selector-class-pattern`/`custom-property-pattern` |
 | | | `.prettierrc.json` | singleQuote, printWidth 100, 4 space |
-| **P6.4** ci | GitHub Actions chạy mọi kiểm tra trên mỗi PR + push `main`: 2 job song song (PHP và asset). Không có e2e ở V1. | `.github/workflows/ci.yml` | job `php` (setup-php 8.2 → composer install → lint → analyze); job `assets` (node 20 → npm ci → lint:js → lint:css → format:check → build) |
+| **P6.4** ci | GitHub Actions chạy mọi kiểm tra trên mỗi PR + push `main`: 2 job song song (PHP và asset). Không có e2e ở V1. | `.github/workflows/ci.yml` | ⚠️ chưa chạy trong monorepo. job `php` (setup-php 8.2 → composer install → lint → analyze); job `assets` (node 20 → npm ci → lint:js → lint:css → format:check → build) |
 | **P7.1** i18n | Bản mẫu dịch (`.pot`) cho toàn bộ chuỗi trong theme, sinh tự động từ mã nguồn. Text domain cố định `tungleads-theme`. | `languages/tungleads-theme.pot` | sinh bằng `wp i18n make-pot` (qua container wpcli). Text domain `tungleads-theme` |
 | **P7.2** a11y | Hồ sơ kiểm tra accessibility V1: đối chiếu contrast toàn palette với WCAG AA, ghi lại cơ chế keyboard/focus và quy ước ARIA, liệt kê việc còn treo. | `.ai/ACCESSIBILITY.md` | bảng contrast palette (đạt AA), keyboard/focus, quy ước ARIA, việc còn treo |
 

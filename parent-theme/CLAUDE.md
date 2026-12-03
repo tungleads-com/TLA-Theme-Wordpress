@@ -5,14 +5,14 @@ WordPress **Classic Theme + theme.json** (hybrid, KHÔNG phải FSE/Block Theme)
 **Mô hình nhân bản (đã chốt lại): `tungleads-theme` là PARENT theme classic.** Mỗi site khách = 1 **child theme mỏng** (`Template:` trong `style.css`) chỉ chứa skin + vài template override + hook site-specific. Child kế thừa toàn bộ bootstrap/FeatureRegistry/SiteMode/Features/WooCommerce integration của parent qua cơ chế parent/child sẵn có của WordPress (parent `functions.php` luôn chạy, `vendor/autoload.php` của parent nạp mọi class `TL\Theme\`).
 
 - Composer **chỉ còn là dev-dep** (phpcs/phpstan) + autoload PSR-4 nội bộ. KHÔNG phải cơ chế phân phối — `vendor/` + `assets/dist/` đã commit sẵn để deploy không cần Composer/Node.
-- Không có private Packagist. Pin version parent bằng **git tag** (`v0.x.y`); mỗi child ghi dòng `Base: tungleads-theme@vX.Y.Z` trong `CLAUDE.md`/`README.md`. Nâng parent = commit có chủ đích + `CHANGELOG.md` → update dòng version ở từng child → test lại.
+- Không có private Packagist. Pin version parent bằng số `Version` trong `style.css` (git tag `v0.x.y`: **chưa gắn** trong monorepo); mỗi child ghi dòng `Base: tungleads-theme@vX.Y.Z` trong `CLAUDE.md`/`README.md`. Nâng parent = commit có chủ đích + `CHANGELOG.md` → update dòng version ở từng child → test lại.
 - Fork repo: vẫn loại bỏ.
 - (Ý tưởng V1 "Composer/Git package, không parent/child" trong `TL-Base-Theme-Claude-Code-Prompt.md` đã bị thay bằng đoạn này.)
 
 - WordPress ≥ 6.5 · PHP ≥ 8.2 · `theme.json` schema v2
 - Text domain: `tungleads-theme` · Namespace PHP: `TL\Theme\` (PSR-4 → `src/`)
 - Site mode mặc định: `hybrid` (`config/site-config.php`)
-- Local dev: `docker-compose.yml` ở gốc repo — WP core nằm trong `../../../` (`wordpress/`)
+- Local dev: `docker-compose.yml` ở repo Ops (`TLA-Theme-Ops-Caophat`), mount thư mục này vào `themes/tungleads-theme/`
 
 ## Quyết định kỹ thuật đã chốt (từ spec `TL-Base-Theme-Claude-Code-Prompt.md`)
 
@@ -23,7 +23,7 @@ WordPress **Classic Theme + theme.json** (hybrid, KHÔNG phải FSE/Block Theme)
 - Vùng cart/checkout/mini-cart KHÔNG cache session-dependent trong theme — luôn dựa `wc-ajax=get_refreshed_fragments` / Store API.
 - CSS hai tầng token: `theme.json` chỉ token editor-facing; `assets/src/tokens.css` token nội bộ (breakpoint, z-index, timing).
 - `@layer` order: `reset, tokens, base, components, utilities, woocommerce, overrides`.
-- Mọi CPT / taxonomy / business rule / API riêng khách hàng → nằm ở **plugin site-specific** (`tl-site-plugin`), KHÔNG trong theme. Theme chỉ trình bày.
+- Mọi CPT / taxonomy / business rule / API riêng khách hàng → nằm ở **plugin site-specific** (caophat.vn: `pl-tien-ich-tungleads`), KHÔNG trong theme. Theme chỉ trình bày.
 - SEO: `SEO.php` tự tắt hoàn toàn khi có Yoast/RankMath. Không plugin → chỉ `title-tag` + canonical fallback. KHÔNG tự thêm OG/Twitter/JSON-LD.
 - i18n: mọi chuỗi bọc `__()/_e()/esc_html__()` text domain `tungleads-theme`. A11y: WCAG 2.1 AA baseline.
 - Lifecycle: `functions.php` → autoload → `Theme::boot()` hook `after_setup_theme` (prio 5) → `FeatureRegistry` gọi `shouldBoot()` (chỉ điều kiện tĩnh) rồi `boot()` (chỉ `add_action`, không chạy logic theo request ngay).
@@ -78,7 +78,7 @@ Quy ước: `P<nhóm>.<số>`, số là ID bất biến, không renumber, gap th
 | `P2.6` | Admin — `register_block_pattern_category('tungleads')` cho patterns GĐ4. KHÔNG đăng ký CPT/taxonomy |
 | `P3.1` | Base templates — `index.php`, `header.php`, `footer.php` |
 | `P3.2` | Design tokens & base CSS — `theme.json` (editor token), `assets/src/tokens.css`, `assets/src/style.css` |
-| `P3.3` | Dịch vụ templates — `archive-dichvu.php`, `single-dichvu.php`, `template-parts/content-dichvu.php`. CPT `dichvu` đăng ký ở `tl-site-plugin` (KHÔNG trong theme), file template vẫn ở theme |
+| `P3.3` | Dịch vụ templates — `archive-dichvu.php`, `single-dichvu.php`, `template-parts/content-dichvu.php`. CPT `dichvu` đăng ký ở plugin site-specific (KHÔNG trong theme), file template vẫn ở theme |
 | `P3.4` | Template hierarchy chuẩn — `front-page.php`, `home.php`, `archive.php`, `single.php`, `page.php`, `comments.php`, `template-parts/content-post.php`. Nội dung tĩnh do editor dựng bằng pattern |
 | `P3.5` | Patterns theo site mode — `patterns/{shared,service,shop}/*.php` + `SiteMode\PatternLoader` (WP không quét đệ quy → tự đăng ký; gate `service`↔service/hybrid, `shop`↔ecommerce/hybrid). Gộp thay cho `ServiceModePatterns`/`EcommerceModePatterns` |
 | `P4.1` | WooCommerceFeature — `shouldBoot()` = mode ∈ {ecommerce,hybrid} && `class_exists('WooCommerce')`. `add_theme_support('woocommerce'` + gallery zoom/lightbox/slider). Gỡ `woocommerce_get_sidebar` (không có sidebar.php). Enqueue entry `woocommerce.js` |
@@ -88,7 +88,7 @@ Quy ước: `P<nhóm>.<số>`, số là ID bất biến, không renumber, gap th
 | `P6.1` | Build — `vite.config.js` (2 entry: `main.js`, `woocommerce.js`; output `manifest.json`) |
 | `P6.2` | Composer / autoload — `composer.json` (PSR-4 `TL\Theme\`) + dev tool (phpcs/phpstan) |
 | `P6.3` | Lint & static analysis — `phpcs.xml` (WordPress-Extra; `src/` bỏ quy ước tên file/hàm WP do PSR-4), `phpstan.neon` (level 5, `phpstan-bootstrap.php` khai hằng số), `eslint.config.js`, `.stylelintrc.json`, `.prettierrc.json` |
-| `P6.4` | CI — `.github/workflows/ci.yml`: job `php` (phpcs+phpstan), job `assets` (eslint+stylelint+prettier+vite build). Chạy mỗi PR + push `main` |
+| `P6.4` | CI — `.github/workflows/ci.yml`: job `php` (phpcs+phpstan), job `assets` (eslint+stylelint+prettier+vite build). ⚠️ **Hiện KHÔNG chạy**: từ khi gộp monorepo, GitHub chỉ đọc `.github/` ở gốc repo |
 | `P7.1` | i18n — text domain `tungleads-theme`, `load_theme_textdomain` (P2.1), `languages/tungleads-theme.pot` sinh bằng `wp i18n make-pot` |
 | `P7.2` | Accessibility — `.ai/ACCESSIBILITY.md` (contrast palette đạt AA, skip-link, `:focus-visible`, reduced-motion, quy ước ARIA) |
 

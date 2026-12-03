@@ -12,14 +12,14 @@ WordPress Classic Theme + `theme.json` (hybrid). Feature Registry + Site Mode. W
 
 - Child khai `Template: tungleads-theme` trong `style.css`, chỉ chứa: skin CSS, vài template override, hook site-specific, `config`/theme.json override cấp site.
 - Bootstrap, FeatureRegistry, SiteMode, Features, WooCommerce integration → **parent lo hết** (parent `functions.php` luôn chạy trước child; `vendor/autoload.php` của parent nạp mọi class `TL\Theme\`).
-- Business logic (CPT, taxonomy, API riêng) → **plugin `tl-site-plugin`**, không nằm trong child theme.
+- Business logic (CPT, taxonomy, API riêng) → **plugin site-specific (caophat.vn: `pl-tien-ich-tungleads`)**, không nằm trong child theme.
 - Version: parent gắn git tag `v0.x.y`; child ghi `Base: tungleads-theme@vX.Y.Z`. Nâng parent là hành động có chủ đích (commit + `CHANGELOG.md` → update child → test).
 - Deploy: ship **cả parent + child** + `assets/dist/` của parent. Composer/Node không cần khi deploy (`vendor/` + `assets/dist/` đã commit).
 
 ## Cài đặt (dev)
 
 ```bash
-cd tungleads-theme
+cd parent-theme
 composer install      # vendor/autoload.php + phpcs/phpstan
 npm install           # vite + eslint/stylelint/prettier
 npm run build         # sinh assets/dist + manifest
@@ -37,7 +37,7 @@ npm run build          # Vite build phải thành công
 ```
 
 `composer run lint:fix` (phpcbf) và `npm run format` để tự sửa.
-CI chạy toàn bộ trên mỗi PR + push `main` (`.github/workflows/ci.yml`).
+⚠️ `.github/workflows/ci.yml` nằm trong thư mục con nên GitHub **không chạy** (monorepo) — chạy tay các lệnh trên.
 
 ## i18n
 
@@ -53,7 +53,7 @@ docker compose run --rm --user root --entrypoint sh wpcli -c \
 ## Local WordPress (Docker Compose — cần Docker Desktop)
 
 Toàn bộ code WordPress nằm trong repo tại `./wordpress/`. Theme phát triển trực tiếp tại
-`./wordpress/wp-content/themes/tungleads-theme-cp/parent-theme/` (monorepo, từ 2026-09-18). Chạy từ thư mục gốc repo:
+`./wordpress/wp-content/themes/tungleads-theme-cp/parent-theme/` (monorepo, từ 2026-09-18). Chạy từ thư mục gốc repo Ops (`TLA Theme`):
 
 ```bash
 docker compose up -d          # khởi động WordPress + MariaDB

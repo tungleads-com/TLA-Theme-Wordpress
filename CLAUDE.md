@@ -6,7 +6,7 @@
 | :--- | :--- | :--- | :--- |
 | Skin/UI/trang của caophat.vn | `child-theme-cp/` | `child-theme-cp/AGENTS.md` | `child-theme-cp/.ai/FEATURE_MAP.md` → `### CPx.y` |
 | Nền tảng dùng chung nhiều site | `parent-theme/` | `parent-theme/AGENTS.md` + `CLAUDE.md` | `parent-theme/.ai/FEATURE_MAP.md` → `Pn.m` |
-| Tracking · bảo trì · mục lục · 2FA · editor danh mục · đặt hàng nhanh | `plugin-tien-ich/` | `plugin-tien-ich/README.md` | README plugin (mục “Hiện có”) |
+| Tracking · bảo trì · mục lục · 2FA · đường dẫn đăng nhập · thông số SP · đặt hàng nhanh | `plugin-tien-ich/` | `plugin-tien-ich/README.md` | README plugin (mục “Hiện có”) |
 | Widget nút liên hệ nổi | `plugin-zalo/` | `plugin-zalo/README.md` | README plugin |
 | Đẩy production | (ngoài repo) | — | `/Volumes/DATA/Claude-Code/TLA Theme/deploy-caophat.sh` (16 bước A–D, mặc định dry-run) |
 
