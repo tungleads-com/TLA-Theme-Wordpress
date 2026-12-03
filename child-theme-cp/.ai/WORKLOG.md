@@ -20,7 +20,7 @@
 
 - **Model:** `claude`.
 - **XONG 2026-12-03:** dọn CSS/PHP không dùng + đồng bộ tài liệu với code (monorepo). **CHƯA deploy**: dry-run 2026-12-03 chỉ lệch 2 file (`functions.php`, `caophat.css`); CP3.2 và bản vá plugin Zalo đã có trên prod.
-- **Tiếp theo:** deploy khi Tùng yêu cầu + LiteSpeed Purge All; CI của parent không chạy trong monorepo (chờ Tùng quyết có chuyển lên gốc repo không).
+- **Tiếp theo:** deploy khi Tùng yêu cầu + LiteSpeed Purge All; CI cú pháp cả 4 phần đã thêm ở gốc repo (`.github/workflows/syntax.yml`), chạy từ lần push kế tiếp.
 
 ## §2 NHẬT KÝ (chỉ ghi thêm, mới nhất ở dưới)
 

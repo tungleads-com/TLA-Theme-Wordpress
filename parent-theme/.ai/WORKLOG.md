@@ -19,7 +19,7 @@
 
 - **Model:** `claude`.
 - **XONG 2026-12-03:** sửa tài liệu lệch thực tế sau khi gộp monorepo; không đụng code.
-- **Còn treo:** `.github/workflows/ci.yml` nằm trong thư mục con nên GitHub không chạy.
+- **CI (Tùng chốt 2026-12-03):** chỉ kiểm cú pháp ở gốc repo (`.github/workflows/syntax.yml`); `ci.yml` của parent giữ nguyên, không chạy.
 
 ## §2 NHẬT KÝ (chỉ ghi thêm, mới nhất ở dưới)
 

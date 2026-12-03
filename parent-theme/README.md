@@ -37,7 +37,7 @@ npm run build          # Vite build phải thành công
 ```
 
 `composer run lint:fix` (phpcbf) và `npm run format` để tự sửa.
-⚠️ `.github/workflows/ci.yml` nằm trong thư mục con nên GitHub **không chạy** (monorepo) — chạy tay các lệnh trên.
+⚠️ `.github/workflows/ci.yml` nằm trong thư mục con nên GitHub **không chạy** (monorepo) — chạy tay các lệnh trên. CI ở gốc repo chỉ kiểm cú pháp.
 
 ## i18n
 

@@ -1,0 +1,34 @@
+# Kiểm cú pháp cả 4 phần: bắt lỗi làm trắng trang trước khi deploy. Không kiểm chuẩn code.
+name: Syntax
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: php -l + node --check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2' # khớp production
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: PHP
+        run: |
+          fail=0
+          while IFS= read -r f; do php -l "$f" >/dev/null || fail=1; done < <(git ls-files '*.php')
+          exit $fail
+      - name: JavaScript
+        run: |
+          fail=0
+          while IFS= read -r f; do node --check "$f" || fail=1; done < <(git ls-files '*.js' ':!*/assets/dist/*')
+          exit $fail

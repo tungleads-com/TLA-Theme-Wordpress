@@ -16,6 +16,11 @@ Repo này là **1 monorepo gộp 4 phần triển khai** (trước 2026-09-18 l�
 2. `git status` + `git --no-pager log --oneline -5` — **cả 4 phần nằm trong MỘT repo**.
 3. Sửa khối đã có số (`CPx.y` ở child · `Pn.m` ở parent) ⇒ **`grep` mục tương ứng trong `.ai/FEATURE_MAP.md` của phần đó TRƯỚC khi code** — nhiều quyết định đã chốt SAU KHI ĐO (kích thước, màu, hành vi) ⇒ **không được revert**.
 
+## CI
+
+`.github/workflows/syntax.yml` (gốc repo) chạy `php -l` (8.2) + `node --check` cho cả 4 phần khi push `main`/PR. Chỉ kiểm cú pháp và **không chặn** deploy.
+`parent-theme/.github/workflows/ci.yml` (phpcs/phpstan/lint/build) **không chạy** trong monorepo.
+
 ## SAU khi xong
 
 1. Kiểm chứng phần vừa sửa theo luật của phần đó (đo bằng trình duyệt với UI — không suy luận từ code).
