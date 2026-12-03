@@ -814,37 +814,10 @@ body.cp .star-rating { color: var(--cp-star); }
 .cp-shop-aside { position: sticky; top: 96px; } /* nội dung dùng .cp-side-box / .cp-side-cats (khối CP3.2) */
 .cp-shop .cp-products { grid-template-columns: repeat(3, 1fr); }
 
-/* ---------- Contact ---------- */
-.cp-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-.cp-contact-info li { display: flex; gap: 14px; margin-bottom: 22px; }
-.cp-contact-info .ic {
-  width: 46px; height: 46px; border-radius: 12px; flex: none;
-  background: var(--cp-surface); color: var(--cp-primary);
-  display: grid; place-items: center;
-}
-.cp-contact-info b { display: block; font-size: 15.5px; }
-.cp-contact-info span { color: var(--cp-muted); font-size: 14.5px; }
-
-/* ---------- Single product (WooCommerce style) ---------- */
-.cp-single { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
-.cp-single-price { display: flex; align-items: baseline; gap: 12px; padding: 18px 0; border-top: 1px solid var(--cp-line); border-bottom: 1px solid var(--cp-line); margin-bottom: 20px; }
-.cp-single-price b { font-size: 30px; color: var(--cp-accent); font-weight: 800; }
-.cp-single-price del { font-size: 17px; color: var(--cp-muted); }
 .cp-short-desc { color: var(--cp-muted); margin: 0 0 22px; }
-
-.cp-buy { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
-.cp-buy .cp-btn { height: 46px; }
 
 /* Tabs */
 .cp-tabs { margin-top: 56px; }
-.cp-tab-panel { display: none; padding: 26px 2px; color: var(--cp-muted); line-height: 1.8; }
-.cp-tab-panel.is-active { display: block; }
-.cp-tab-panel h3 { color: var(--cp-text); font-size: 18px; margin: 22px 0 10px; }
-.cp-tab-panel h3:first-child { margin-top: 0; }
-.cp-tab-panel ul { list-style: disc; padding-left: 20px; margin: 0 0 14px; }
-.cp-tab-panel table { width: 100%; border-collapse: collapse; }
-.cp-tab-panel table th, .cp-tab-panel table td { text-align: left; padding: 11px 14px; border: 1px solid var(--cp-line); font-size: 14.5px; }
-.cp-tab-panel table th { background: var(--cp-surface); color: var(--cp-text); width: 40%; }
 
 /* ---------- Floating hotline — ĐÃ XOÁ (CP1.3, 2026-09-16 theo yêu cầu Tùng) ----------
    Nút gọi nổi `.cp-fab` (kèm `.cp-fab a`, `.cp-fab .call`, `.cp-fab .zalo`) đã xoá khỏi `footer.php`
@@ -986,10 +959,8 @@ body.cp .star-rating { color: var(--cp-star); }
   .cp-hero-media { order: -1; }
   .cp-cats { grid-template-columns: repeat(2, 1fr); }
   .cp-products, .cp-shop .cp-products { grid-template-columns: repeat(2, 1fr); }
-  .cp-contact { grid-template-columns: 1fr; }
   .cp-topbar { display: none; }
   .cp-cta { padding: 28px; }
-  .cp-single { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 480px) {
   .cp-features { grid-template-columns: 1fr; }
@@ -2823,9 +2794,7 @@ body.cp-qo-open { overflow: hidden; }
    Tab = nút pill; tab đang xem nền `--cp-primary` + chữ `--cp-on-primary` (8.9:1).
    Panel TÁI DÙNG `.cp-cat-block` / `.cp-cat-block--cols-*` / `.cp-cat-block--scroll` của CP2.4
    + `.cp-scroller` của CP2.8 → lưới, dải cuộn, nút ‹ › chạy y như khối sản phẩm theo danh mục.
-   ⚠️ KHÔNG dùng tên `.cp-tabs` / `.cp-tab-panel` / `.cp-tab-nav`: đã bị hệ tab CŨ (mockup,
-   hiện không template nào dùng) chiếm ở dòng ~747 — `.cp-tab-panel { display: none }` + `.cp-tabs
-   { margin-top: 56px }` sẽ đè lên khối này (đã dính thật: tab hiện ra cao 0px).
+   ⚠️ KHÔNG dùng tên `.cp-tabs` cho khối này: `.cp-tabs { margin-top: 56px }` phía trên sẽ đè.
    ========================================================================== */
 .cp-tablist { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
 .cp-tablist__btn {

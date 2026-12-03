@@ -190,7 +190,7 @@ Widget liên hệ nổi (Gọi điện + Zalo) neo sát **lề phải**, in ở 
 
 | Việc | File |
 | :--- | :--- |
-| Mặc định + getter + CSS động | `functions.php` — `cp_header_defaults()`, `cp_header_get()`, `cp_header_flag()`, `cp_header_items_all()`, `cp_header_items()`, `cp_header_item_on()`, `cp_topbar_lines()`, `cp_header_html()`, `cp_header_style()` (`wp_head` prio 100 → `<style id="cp-header-css">`) |
+| Mặc định + getter + CSS động | `functions.php` — `cp_header_defaults()`, `cp_header_get()`, `cp_header_flag()`, `cp_header_items_all()`, `cp_header_items()`, `cp_topbar_lines()`, `cp_header_html()`, `cp_header_style()` (`wp_head` prio 100 → `<style id="cp-header-css">`) |
 | Markup hàng header + topbar soạn được | `header.php` — topbar lặp `cp_topbar_lines()`, mỗi mục có class `cp-hitem cp-hitem--<key>`, mục bị tắt ⇒ class `cp-hide-<key>` ở `<header>` |
 | UI Customizer | `inc/customizer.php` — class `CP_Header_Items_Control` (type `cp_header_items`) + 2 callback `customize_register` của section `cp_header` + enqueue `customizer-header.*` |
 | JS/CSS admin | `assets/customizer-header.js` (jQuery UI sortable + sync CSV), `assets/customizer-header.css` |

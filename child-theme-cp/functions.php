@@ -866,11 +866,6 @@ function cp_header_items(): array {
 	return $cp_out;
 }
 
-/** CP1.8 — Mục này có đang bật không. */
-function cp_header_item_on( string $key ): bool {
-	return in_array( $key, cp_header_items(), true );
-}
-
 /** CP1.8 — Các dòng của topbar (mỗi dòng = 1 mục; dòng trống bị bỏ). */
 function cp_topbar_lines(): array {
 	$cp_out = array();
